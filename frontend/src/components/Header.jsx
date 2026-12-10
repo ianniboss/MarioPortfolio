@@ -1,5 +1,6 @@
 import './Header.css';
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Languages } from 'lucide-react';
 import { Button } from './ui/button';
 import { useLanguage } from '../context/LanguageContext';
@@ -7,68 +8,102 @@ import MushroomIcon from './icons/MushroomIcon';
 
 const Header = () => {
   const { language, toggleLanguage, t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setReduceMotion(prefersReduced);
-  }, []);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      document.body.classList.add('reduce-motion');
-    } else {
-      document.body.classList.remove('reduce-motion');
-    }
-  }, [reduceMotion]);
+  const [activeSection, setActiveSection] = useState('#home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
+
+      if (location.pathname !== '/') return;
+      const sections = ['#home', '#skills', '#projects', '#cv', '#contact'];
+      const scrollPos = window.scrollY + 140;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.querySelector(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   const navItems = [
     { label: t.nav.home, href: '#home' },
-    { label: t.nav.about, href: '#about' },
-    { label: t.nav.education, href: '#education' },
     { label: t.nav.skills, href: '#skills' },
     { label: t.nav.projects, href: '#projects' },
+    { label: t.nav.cv, href: '#cv' },
     { label: t.nav.contact, href: '#contact' }
   ];
 
-  const scrollToSection = (e, href) => {
+  const handleNavClick = (e, href) => {
     e.preventDefault();
+    setMobileMenuOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 100);
+      return;
+    }
+
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      setMobileMenuOpen(false);
+      setActiveSection(href);
     }
+  };
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveSection('#home');
   };
 
   return (
     <header className={`portfolio-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        <div className="header-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <MushroomIcon size={28} variant="red" className="mushroom-icon" />
-          <span className="logo-text">PORTFOLIO</span>
-        </div>
+        <a
+          href="/#home"
+          className="header-logo"
+          onClick={handleLogoClick}
+          aria-label="Ian Bin Syahrul Azlan — Retour à l'accueil"
+        >
+          <MushroomIcon size={26} variant="red" className="mushroom-icon" />
+          <span className="logo-text">Ian Bin Syahrul Azlan</span>
+        </a>
 
-        <nav className="desktop-nav">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => scrollToSection(e, item.href)}
-              className="nav-link"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="desktop-nav" aria-label="Navigation principale">
+          {navItems.map((item) => {
+            const isActive = location.pathname === '/' && activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={`/${item.href}`}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`nav-link ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
@@ -77,18 +112,10 @@ const Header = () => {
             size="sm"
             className="language-toggle"
             onClick={toggleLanguage}
+            aria-label={language === 'fr' ? 'Switch to English' : 'Passer en français'}
           >
-            <Languages size={20} />
-            <span className="lang-text">{language === 'en' ? 'FR' : 'EN'}</span>
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setReduceMotion(!reduceMotion)}
-            title={language === 'en' ? 'Toggle Animations' : 'Activer/Désactiver les animations'}
-          >
-            <span className="text-xs">{reduceMotion ? '▶️' : '⏸️'}</span>
+            <Languages size={18} />
+            <span className="lang-text">{language === 'fr' ? 'EN' : 'FR'}</span>
           </Button>
 
           <Button
@@ -96,6 +123,8 @@ const Header = () => {
             size="icon"
             className="mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </Button>
@@ -103,18 +132,18 @@ const Header = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="mobile-nav">
+        <nav className="mobile-nav" aria-label="Navigation mobile">
           {navItems.map((item) => (
             <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => scrollToSection(e, item.href)}
-              className="mobile-nav-link"
+              key={item.href}
+              href={`/${item.href}`}
+              onClick={(e) => handleNavClick(e, item.href)}
+              className={`mobile-nav-link ${location.pathname === '/' && activeSection === item.href ? 'active' : ''}`}
             >
               {item.label}
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   );

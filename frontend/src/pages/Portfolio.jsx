@@ -1,33 +1,27 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from 'react';
 import Header from '../components/Header';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
-import { initScrollFloat } from '@/hooks/useScrollFloat';
 
-const AboutSection = lazy(() => import('../components/AboutSection'));
-const EducationSection = lazy(() => import('../components/EducationSection'));
 const SkillsSection = lazy(() => import('../components/SkillsSection'));
 const ProjectsSection = lazy(() => import('../components/ProjectsSection'));
+const CvSection = lazy(() => import('../components/CvSection'));
 const ContactSection = lazy(() => import('../components/ContactSection'));
 
 const Portfolio = () => {
-  useEffect(() => {
-    const cleanup = initScrollFloat();
-    return cleanup;
-  }, []);
-
   return (
     <div className="portfolio-container">
       <Header />
-      <HeroSection />
-      <Suspense fallback={<LoadingSpinner />}>
-        <AboutSection />
-        <EducationSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ContactSection />
-      </Suspense>
+      <main>
+        <HeroSection />
+        <Suspense fallback={<LoadingSpinner />}>
+          <SkillsSection />
+          <ProjectsSection />
+          <CvSection />
+          <ContactSection />
+        </Suspense>
+      </main>
       <Footer />
     </div>
   );
