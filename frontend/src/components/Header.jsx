@@ -83,7 +83,7 @@ const Header = () => {
           href="/#home"
           className="header-logo"
           onClick={handleLogoClick}
-          aria-label="Ian Bin Syahrul Azlan — Retour à l'accueil"
+          aria-label="Ian Bin Syahrul Azlan - Retour à l'accueil"
         >
           <MushroomIcon size={26} variant="red" className="mushroom-icon" />
           <span className="logo-text">Ian Bin Syahrul Azlan</span>
