@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code, Play, Lock, ArrowUpLeft } from 'lucide-react';
+import { Code, Play, Lock, ArrowUpLeft, ImagePlus } from 'lucide-react';
 import { Button } from './ui/button';
 import {
   Dialog,
@@ -55,7 +55,7 @@ const ProjectDetailsDialog = ({
                       <CarouselItem key={`${src}-${idx}`}>
                         <img
                           src={src}
-                          alt={`Capture ${idx + 1} du projet ${selectedTranslated.title}`}
+                          alt={`${t.a11y.screenshotAltPrefix} ${idx + 1} ${t.a11y.screenshotAltConnector} ${selectedTranslated.title}`}
                           className="w-full h-auto max-h-[320px] rounded-lg object-contain bg-slate-900 border border-slate-800"
                           loading="lazy"
                           decoding="async"
@@ -65,12 +65,37 @@ const ProjectDetailsDialog = ({
                   </CarouselContent>
                   {screenshots.length > 1 && (
                     <>
-                      <CarouselPrevious className="-left-2" />
-                      <CarouselNext className="-right-2" />
+                      <CarouselPrevious className="-left-2 h-11 w-11 sm:h-9 sm:w-9 bg-slate-900/95 border-slate-600 text-slate-100 hover:bg-slate-800 hover:text-white" />
+                      <CarouselNext className="-right-2 h-11 w-11 sm:h-9 sm:w-9 bg-slate-900/95 border-slate-600 text-slate-100 hover:bg-slate-800 hover:text-white" />
                     </>
                   )}
                 </Carousel>
               </div>
+
+              {selectedProject.hasScrumProofSlot && (
+                /* TODO: Populate selectedProject.scrumProofImage in src/mock.js */
+                <div className="dialog-section">
+                  <h4 className="dialog-section-title">{t.projects.labels.scrumProof}</h4>
+                  {selectedProject.scrumProofImage ? (
+                    <img
+                      src={selectedProject.scrumProofImage}
+                      alt={`${t.projects.labels.scrumProof} - ${selectedTranslated.title}`}
+                      className="w-full h-auto max-h-[240px] rounded-lg object-contain bg-slate-900 border border-slate-800 mt-2"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div
+                      className="mt-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-slate-600 bg-slate-900/60 px-4 py-8 text-center text-slate-300"
+                      role="img"
+                      aria-label={t.projects.labels.scrumProofTodo}
+                    >
+                      <ImagePlus size={24} className="text-yellow-400" aria-hidden="true" />
+                      <span className="text-xs font-medium">{t.projects.labels.scrumProofTodo}</span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="dialog-section">
                 <h4 className="dialog-section-title">{t.projects.labels.techStack}</h4>

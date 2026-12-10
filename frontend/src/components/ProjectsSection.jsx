@@ -8,27 +8,31 @@ import { useLanguage } from '../context/LanguageContext';
 
 const ProjectDetailsDialog = lazy(() => import('./ProjectDetailsDialog'));
 
-const highlightElement = (selector) => {
+const highlightElement = (selector, updateHash = true) => {
   const el = document.querySelector(selector);
   if (!el) return;
+  if (updateHash && window.location.hash !== selector) {
+    window.history.pushState(null, '', selector);
+  }
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.remove('target-highlight');
   // Force reflow so animation replays on repeated clicks
   void el.offsetWidth;
   el.classList.add('target-highlight');
+  el.focus({ preventScroll: true });
   setTimeout(() => el.classList.remove('target-highlight'), 1800);
 };
 
-const ProjectCard = ({ project, translatedProject, t, onOpenDetails, onNavigateSkill, openUrl }) => {
+const ProjectCard = ({ project, translatedProject, t, language, onOpenDetails, onNavigateSkill, openUrl }) => {
   const demoUrl = project.demo || project.link;
   const sourceUrl = project.source || project.link;
 
   return (
-    <Card id={`project-${project.id}`} className="project-card">
+    <Card id={`project-${project.id}`} tabIndex={-1} className="project-card">
       <div className="project-image-container">
         <img
           src={project.image}
-          alt={`Illustration du projet ${translatedProject.title}`}
+          alt={`${t.a11y.projectImageAltPrefix} ${translatedProject.title}`}
           className="project-image"
           loading="lazy"
           decoding="async"
@@ -54,7 +58,7 @@ const ProjectCard = ({ project, translatedProject, t, onOpenDetails, onNavigateS
 
         <div className="project-competencies">
           <span className="project-competencies-label">
-            {t.projects.competenciesLabel} :
+            {t.projects.competenciesLabel}{language === 'fr' ? ' :' : ':'}
           </span>
           <div className="project-competencies-list">
             {project.competencies?.map((compId) => {
@@ -132,12 +136,13 @@ const ProjectsSection = () => {
       const { projectId, openModal } = e.detail || {};
       if (!projectId) return;
       setActiveFilter(null);
-      setTimeout(() => {
+      // Wait for React state flush if a filter was active before scrolling & focusing
+      requestAnimationFrame(() => {
         highlightElement(`#project-${projectId}`);
         if (openModal) {
-          setTimeout(() => setSelectedProjectId(projectId), 350);
+          setSelectedProjectId(projectId);
         }
-      }, 60);
+      });
     };
 
     window.addEventListener('navigateToProject', handleNavigateToProject);
@@ -176,10 +181,11 @@ const ProjectsSection = () => {
           <p className="section-subtitle">{t.projects.subtitle}</p>
         </div>
 
-        <div className="projects-filter-bar" role="group" aria-label="Filtrer les projets par compétence">
+        <div className="projects-filter-bar" role="group" aria-label={t.a11y.filterProjectsLabel}>
           <button
             type="button"
             className={`filter-pill ${activeFilter === null ? 'active' : ''}`}
+            aria-pressed={activeFilter === null}
             onClick={() => setActiveFilter(null)}
           >
             {t.projects.filterAll} ({projectsData.length})
@@ -192,6 +198,7 @@ const ProjectsSection = () => {
                 key={skill.id}
                 type="button"
                 className={`filter-pill ${activeFilter === skill.id ? 'active' : ''}`}
+                aria-pressed={activeFilter === skill.id}
                 onClick={() => setActiveFilter(skill.id)}
               >
                 {label} ({count})
@@ -210,6 +217,7 @@ const ProjectsSection = () => {
                 project={project}
                 translatedProject={translatedProject}
                 t={t}
+                language={language}
                 onOpenDetails={setSelectedProjectId}
                 onNavigateSkill={handleNavigateSkill}
                 openUrl={openUrl}
