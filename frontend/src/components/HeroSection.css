@@ -1,276 +1,253 @@
 /* Hero Section */
 .hero-section {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 64px);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
-  padding: 2rem;
+  padding: 7rem 1.5rem 4rem;
   background: transparent;
-}
-
-.hero-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-
-
-/* When using screenshot, hide extra overlays to avoid duplication */
-.hero-section .pixel-cloud {
-  display: none;
-}
-
-.mario-ground {
-  display: none;
-}
-
-/* Offset every other row for brick staggering */
-.mario-ground::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 34px;
-  /* align to row break */
-  height: 30px;
-  background:
-    repeating-linear-gradient(90deg,
-      #c1622b 0 24px,
-      #a64b22 24px 28px);
-  opacity: 0.95;
-}
-
-/* Slight parallax motion to clouds for life */
-@keyframes floatMarioCloud {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.cloud-1 {
-  top: 10%;
-  left: 10%;
-  animation: floatMarioCloud 6s ease-in-out infinite;
-  animation-delay: 0s;
-  will-change: transform;
-}
-
-.cloud-2 {
-  top: 20%;
-  right: 15%;
-  animation: floatMarioCloud 7s ease-in-out infinite;
-  animation-delay: 2s;
-  will-change: transform;
-}
-
-.cloud-3 {
-  bottom: 30%;
-  left: 20%;
-  animation: floatMarioCloud 8s ease-in-out infinite;
-  animation-delay: 4s;
-  will-change: transform;
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  text-align: center;
-  max-width: 900px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-.hero-text-box {
-  background: rgba(11, 13, 20, 0.9);
-  border: 2px solid rgba(251, 208, 0, 0.65);
-  border-radius: 22px;
+.hero-card {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 20px;
   padding: 3rem;
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 0 0 1px rgba(251, 208, 0, 0.12);
-  backdrop-filter: blur(10px) saturate(120%);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
-  animation: slideUp 1s ease-out;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2.75rem;
+  align-items: center;
 }
 
-.hero-name {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 2.5rem;
-  color: var(--mario-yellow);
-  text-shadow: 3px 3px 0 var(--mario-red);
-  margin-bottom: 1rem;
+.hero-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.hero-title {
-  font-size: 1.5rem;
-  color: var(--pixel-white);
-  margin-bottom: 0.5rem;
+.hero-photo-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--mario-yellow), var(--mario-red));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background-color: #1e293b;
+}
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
   font-weight: 500;
 }
 
+.hero-info-col {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  color: var(--mario-yellow);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .hero-tagline {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 2rem;
+  font-size: 1.02rem;
+  color: #e2e8f0;
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+.hero-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.hero-stack-pill {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 1rem;
-  justify-content: center;
   flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
 }
 
 .hero-button.primary {
   background: var(--mario-red);
-  color: var(--pixel-white);
-  border: 3px solid var(--pixel-black);
+  color: #ffffff;
+  border: 1px solid #f87171;
   font-weight: 600;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 0 var(--pixel-black);
+  padding: 0.75rem 1.4rem;
+  height: auto;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .hero-button.primary:hover {
+  background: #dc2626;
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--pixel-black);
-  background: var(--smash-orange);
 }
 
 .hero-button.secondary {
-  background: transparent;
-  color: var(--pixel-white);
-  border: 3px solid var(--mario-yellow);
+  background: rgba(250, 204, 21, 0.12);
+  color: var(--mario-yellow);
+  border: 1px solid var(--mario-yellow);
   font-weight: 600;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  transition: background 0.3s, transform 0.2s;
+  padding: 0.75rem 1.4rem;
+  height: auto;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .hero-button.secondary:hover {
   background: var(--mario-yellow);
-  color: var(--pixel-black);
+  color: #0b0f19;
   transform: translateY(-2px);
 }
 
-.scroll-indicator {
-  margin-top: 3rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  animation: bounce 2s infinite;
-  will-change: transform;
+.hero-button.ghost-cta {
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  height: auto;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.scroll-arrow {
-  color: var(--mario-yellow);
-  width: 40px;
-  height: 40px;
+.hero-button.ghost-cta:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
-@keyframes bounce {
-
-  0%,
-  20%,
-  50%,
-  80%,
-  100% {
-    transform: translateY(0);
-  }
-
-  40% {
-    transform: translateY(-20px);
-  }
-
-  60% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Section Styles */
+/* Shared Section Styles */
 section {
-  padding: 6rem 2rem;
+  padding: 5.5rem 1.5rem;
   position: relative;
   z-index: 1;
-  overflow: hidden;
-  will-change: transform, opacity;
 }
 
 .section-container {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
 .section-header {
-  text-align: center;
-  margin-bottom: 4rem;
+  text-align: left;
+  margin-bottom: 3rem;
 }
 
 .section-title {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 2rem;
-  color: var(--mario-yellow);
-  text-shadow: 2px 2px 0 var(--mario-red);
-  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
 }
 
 .title-underline {
-  width: 100px;
+  width: 72px;
   height: 4px;
-  background: var(--mario-red);
-  margin: 1rem auto;
-  position: relative;
-}
-
-.title-underline::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--mario-yellow);
-  right: -6px;
-  top: -4px;
-  border-radius: 50%;
+  background: linear-gradient(90deg, var(--mario-red), var(--mario-yellow));
+  border-radius: 999px;
+  margin: 0 0 1rem;
 }
 
 .section-subtitle {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 1rem;
+  font-size: 1.02rem;
+  color: #cbd5e1;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .hero-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .hero-photo-frame {
+    width: 170px;
+    height: 170px;
+  }
 }
