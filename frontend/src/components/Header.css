@@ -1,3 +1,22 @@
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 1100;
+  padding: 0.65rem 1rem;
+  background: var(--mario-yellow);
+  color: #0b0f19;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
 /* Header - Always visible fixed top navigation */
 .portfolio-header {
   position: fixed;
@@ -141,8 +160,20 @@
   }
   .mobile-menu-button {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .language-toggle {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem 0.9rem;
   }
   .mobile-nav {
     display: flex;
+  }
+  .mobile-nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 }

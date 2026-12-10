@@ -1,5 +1,5 @@
 import './Header.css';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Languages } from 'lucide-react';
 import { Button } from './ui/button';
@@ -13,6 +13,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
+  const mobileMenuBtnRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +35,18 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileMenuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   const navItems = [
     { label: t.nav.home, href: '#home' },
     { label: t.nav.skills, href: '#skills' },
@@ -47,20 +60,15 @@ const Header = () => {
     setMobileMenuOpen(false);
 
     if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 100);
+      navigate(`/${href}`);
       return;
     }
 
     const element = document.querySelector(href);
     if (element) {
+      if (window.location.hash !== href) {
+        window.history.pushState(null, '', href);
+      }
       element.scrollIntoView({ behavior: 'smooth' });
       setActiveSection(href);
     }
@@ -78,18 +86,22 @@ const Header = () => {
 
   return (
     <header className={`portfolio-header ${scrolled ? 'scrolled' : ''}`}>
+      <a href="#main-content" className="skip-link">
+        {t.a11y.skipToContent}
+      </a>
+
       <div className="header-container">
         <a
           href="/#home"
           className="header-logo"
           onClick={handleLogoClick}
-          aria-label="Ian Bin Syahrul Azlan - Retour à l'accueil"
+          aria-label={t.a11y.logoHomeLabel}
         >
           <MushroomIcon size={26} variant="red" className="mushroom-icon" />
           <span className="logo-text">Ian Bin Syahrul Azlan</span>
         </a>
 
-        <nav className="desktop-nav" aria-label="Navigation principale">
+        <nav className="desktop-nav" aria-label={t.a11y.primaryNav}>
           {navItems.map((item) => {
             const isActive = location.pathname === '/' && activeSection === item.href;
             return (
@@ -114,35 +126,41 @@ const Header = () => {
             onClick={toggleLanguage}
             aria-label={language === 'fr' ? 'Switch to English' : 'Passer en français'}
           >
-            <Languages size={18} />
+            <Languages size={18} aria-hidden="true" />
             <span className="lang-text">{language === 'fr' ? 'EN' : 'FR'}</span>
           </Button>
 
           <Button
+            ref={mobileMenuBtnRef}
             variant="ghost"
             size="icon"
             className="mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </Button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <nav className="mobile-nav" aria-label="Navigation mobile">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={`/${item.href}`}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className={`mobile-nav-link ${location.pathname === '/' && activeSection === item.href ? 'active' : ''}`}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav id="mobile-nav" className="mobile-nav" aria-label={t.a11y.mobileNav}>
+          {navItems.map((item) => {
+            const isActive = location.pathname === '/' && activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={`/${item.href}`}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       )}
     </header>

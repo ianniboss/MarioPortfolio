@@ -18,7 +18,7 @@ const Footer = () => {
           <p className="copyright">{t.footer.copyright}</p>
         </div>
 
-        <nav className="footer-links" aria-label="Liens de pied de page">
+        <nav className="footer-links" aria-label={t.a11y.footerNav}>
           <a
             href={profileData.github}
             target="_blank"
