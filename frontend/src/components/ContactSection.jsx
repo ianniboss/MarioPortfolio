@@ -1,19 +1,22 @@
 import './ContactSection.css';
 import React, { useState } from 'react';
-import { socialLinks } from '../mock';
+import { socialLinks, profileData } from '../mock';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import * as Icons from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, Phone } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
 import { Toaster } from './ui/toaster';
 import { useLanguage } from '../context/LanguageContext';
 import BrandDiscordIcon from './icons/BrandDiscordIcon';
 import emailjs from '@emailjs/browser';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const ContactSection = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
@@ -21,77 +24,108 @@ const ContactSection = () => {
     message: '',
     website: '' // honeypot
   });
+  const [errors, setErrors] = useState({});
+  const [statusMessage, setStatusMessage] = useState(null);
   const [sending, setSending] = useState(false);
+
+  // Validate all fields simultaneously without clearing user input
+  const validateForm = (data) => {
+    const nextErrors = {};
+    if (!data.name.trim() || data.name.trim().length < 2) {
+      nextErrors.name = t.contact.errors.nameRequired;
+    }
+    if (!data.email.trim()) {
+      nextErrors.email = t.contact.errors.emailRequired;
+    } else if (!EMAIL_REGEX.test(data.email.trim())) {
+      nextErrors.email = t.contact.errors.emailInvalid;
+    }
+    if (!data.message.trim() || data.message.trim().length < 10) {
+      nextErrors.message = t.contact.errors.messageRequired;
+    }
+    return nextErrors;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear field error as soon as the user starts fixing it
+    if (errors[name]) {
+      setErrors((prev) => {
+        const updated = { ...prev };
+        delete updated[name];
+        return updated;
+      });
+    }
+    if (statusMessage?.type === 'error') {
+      setStatusMessage(null);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (sending) return;
 
-    // Honeypot: if hidden field is filled, treat as bot
+    // Honeypot check
     if (formData.website && formData.website.trim()) {
-      toast({
-        title: language === 'fr' ? 'Soumission invalide' : 'Invalid submission',
-        description: language === 'fr' ? 'Veuillez réessayer.' : 'Please try again.',
-        variant: 'destructive'
-      });
       return;
     }
 
+    const validationErrors = validateForm(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatusMessage({ type: 'error', text: t.contact.errors.summary });
+      return;
+    }
+
+    setErrors({});
+    setStatusMessage(null);
     setSending(true);
 
     try {
-      // EmailJS configuration - set these in your Vercel environment variables
-      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID || '';
+      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || '';
+      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || '';
 
-      if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID' || publicKey === 'YOUR_PUBLIC_KEY') {
-        toast({
-          title: language === 'fr' ? 'Configuration manquante' : 'Missing Configuration',
-          description: language === 'fr' ? 'Le formulaire de contact n\'est pas encore configuré. Veuillez m\'envoyer un e-mail directement.' : 'The contact form is not configured yet. Please email me directly.',
-          variant: 'destructive'
-        });
+      if (!serviceId || !templateId || !publicKey || serviceId === 'YOUR_SERVICE_ID') {
+        setStatusMessage({ type: 'error', text: t.contact.toastConfigMissing });
         setSending(false);
         return;
       }
 
-      // Send email via EmailJS
       await emailjs.send(
         serviceId,
         templateId,
         {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
-          to_name: 'Ian Hafiz', // Your name
+          from_name: formData.name.trim(),
+          from_email: formData.email.trim(),
+          message: formData.message.trim(),
+          to_name: 'Ian Bin Syahrul Azlan'
         },
         publicKey
       );
 
       toast({
         title: t.contact.toastTitle,
-        description: t.contact.toastDescription,
+        description: t.contact.toastDescription
       });
+      setStatusMessage({ type: 'success', text: t.contact.toastDescription });
       setFormData({ name: '', email: '', message: '', website: '' });
     } catch (err) {
       console.error('EmailJS error:', err);
       toast({
-        title: language === 'fr' ? 'Échec de l\'envoi' : 'Failed to send',
-        description: language === 'fr' ? 'Veuillez réessayer plus tard ou m\'envoyer un e-mail directement.' : 'Please try again later or email me directly.',
+        title: t.contact.toastFailedTitle,
+        description: t.contact.toastFailedDescription,
         variant: 'destructive'
       });
+      setStatusMessage({ type: 'error', text: t.contact.toastFailedDescription });
     } finally {
       setSending(false);
     }
   };
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
     <section id="contact" className="contact-section">
-      <div className="section-container" data-float-children>
+      <div className="section-container">
         <div className="section-header">
           <h2 className="section-title">{t.contact.title}</h2>
           <div className="title-underline"></div>
@@ -99,10 +133,27 @@ const ContactSection = () => {
         </div>
 
         <div className="contact-content">
-          <Card className="contact-card" data-float data-float-speed="1.3">
-            <form onSubmit={handleSubmit} className="contact-form">
-              {/** Honeypot field: hidden from humans, visible to simple bots */}
-              <Input
+          <Card className="contact-card">
+            <p className="form-required-note">{t.contact.requiredNote}</p>
+
+            {statusMessage && (
+              <div
+                role="alert"
+                className={`form-status-banner ${statusMessage.type}`}
+              >
+                {statusMessage.type === 'error' ? (
+                  <AlertCircle size={18} aria-hidden="true" />
+                ) : (
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                )}
+                <span>{statusMessage.text}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="contact-form" noValidate>
+              {/* Honeypot field */}
+              <input
+                type="text"
                 name="website"
                 value={formData.website}
                 onChange={handleChange}
@@ -110,62 +161,109 @@ const ContactSection = () => {
                 aria-hidden="true"
                 tabIndex={-1}
                 style={{ position: 'absolute', left: '-9999px' }}
-                className="game-input"
               />
+
               <div className="form-group">
-                <label className="form-label">{t.contact.playerName}</label>
+                <label htmlFor="contact-name" className="form-label">
+                  {t.contact.name} <span className="required-star" aria-hidden="true">*</span>
+                </label>
                 <Input
+                  id="contact-name"
                   name="name"
+                  type="text"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder={t.contact.namePlaceholder}
-                  required
-                  className="game-input"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                  className={`game-input ${errors.name ? 'input-error' : ''}`}
                 />
+                {errors.name && (
+                  <p id="contact-name-error" className="field-error-text">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div className="form-group">
-                <label className="form-label">{t.contact.emailAddress}</label>
+                <label htmlFor="contact-email" className="form-label">
+                  {t.contact.emailAddress} <span className="required-star" aria-hidden="true">*</span>
+                </label>
                 <Input
+                  id="contact-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={t.contact.emailPlaceholder}
-                  required
-                  className="game-input"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                  className={`game-input ${errors.email ? 'input-error' : ''}`}
                 />
+                {errors.email && (
+                  <p id="contact-email-error" className="field-error-text">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div className="form-group">
-                <label className="form-label">{t.contact.message}</label>
+                <label htmlFor="contact-message" className="form-label">
+                  {t.contact.message} <span className="required-star" aria-hidden="true">*</span>
+                </label>
                 <Textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={t.contact.messagePlaceholder}
                   rows={5}
-                  required
-                  className="game-input"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  className={`game-input ${errors.message ? 'input-error' : ''}`}
                 />
+                {errors.message && (
+                  <p id="contact-message-error" className="field-error-text">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <Button type="submit" className="submit-button" disabled={sending}>
-                {sending ? (language === 'fr' ? 'Envoi en cours…' : 'Sending…') : t.contact.sendBtn}
+                {sending ? t.contact.sendingBtn : t.contact.sendBtn}
               </Button>
             </form>
+
+            <div className="direct-email-fallback">
+              <span>{t.contact.directEmailLabel}</span>
+              <a href={`mailto:${profileData.email}`} className="direct-email-link">
+                <Mail size={15} aria-hidden="true" />
+                <span>{profileData.email}</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href={profileData.phoneHref} className="direct-email-link">
+                <Phone size={15} aria-hidden="true" />
+                <span>{profileData.phone}</span>
+              </a>
+            </div>
           </Card>
 
-          <div className="social-links" data-float data-float-speed="1.2">
+          <div className="social-links">
             <h3 className="social-title">{t.contact.socialTitle}</h3>
             <div className="social-grid">
               {socialLinks.map((social) => {
                 const brandIcons = {
-                  discord: BrandDiscordIcon,
+                  discord: BrandDiscordIcon
                 };
-                const IconComponent = brandIcons[social.icon]
-                  || Icons[social.icon.charAt(0).toUpperCase() + social.icon.slice(1)]
-                  || Icons.Globe;
+                const IconComponent =
+                  brandIcons[social.icon] ||
+                  Icons[social.icon.charAt(0).toUpperCase() + social.icon.slice(1)] ||
+                  Icons.Globe;
                 return (
                   <a
                     key={social.name}
@@ -175,7 +273,7 @@ const ContactSection = () => {
                     className="social-link"
                     data-social={social.icon}
                   >
-                    <IconComponent size={24} />
+                    <IconComponent size={24} aria-hidden="true" />
                     <span>{social.name}</span>
                   </a>
                 );
