@@ -1,5 +1,5 @@
 import './CvSection.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Download, ExternalLink, FileText, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -10,12 +10,39 @@ const CV_FILES = {
 
 const CV_VIDEO_EMBED_URL = 'https://www.youtube-nocookie.com/embed/SEN-tH9Ldgs?rel=0';
 const CV_VIDEO_WATCH_URL = 'https://youtu.be/SEN-tH9Ldgs';
+const TAB_ORDER = ['fr', 'en'];
 
 const CvSection = () => {
   const { t, language } = useLanguage();
   const [selectedDoc, setSelectedDoc] = useState(language === 'en' ? 'en' : 'fr');
+  const tabRefs = useRef({});
+
+  useEffect(() => {
+    setSelectedDoc(language === 'en' ? 'en' : 'fr');
+  }, [language]);
 
   const activeFile = CV_FILES[selectedDoc];
+
+  const handleTabKeyDown = (e, currentKey) => {
+    const idx = TAB_ORDER.indexOf(currentKey);
+    let nextKey = null;
+
+    if (e.key === 'ArrowRight') {
+      nextKey = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
+    } else if (e.key === 'ArrowLeft') {
+      nextKey = TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length];
+    } else if (e.key === 'Home') {
+      nextKey = TAB_ORDER[0];
+    } else if (e.key === 'End') {
+      nextKey = TAB_ORDER[TAB_ORDER.length - 1];
+    }
+
+    if (nextKey) {
+      e.preventDefault();
+      setSelectedDoc(nextKey);
+      tabRefs.current[nextKey]?.focus();
+    }
+  };
 
   return (
     <section id="cv" className="cv-section">
@@ -71,23 +98,33 @@ const CvSection = () => {
 
           <div className="cv-viewer-card">
             <div className="cv-viewer-toolbar">
-              <div className="cv-doc-tabs" role="tablist" aria-label="Version du CV">
+              <div className="cv-doc-tabs" role="tablist" aria-label={t.a11y.cvVersionLabel}>
                 <button
+                  ref={(el) => { tabRefs.current.fr = el; }}
+                  id="cv-tab-fr"
                   type="button"
                   role="tab"
                   aria-selected={selectedDoc === 'fr'}
+                  aria-controls="cv-tabpanel"
+                  tabIndex={selectedDoc === 'fr' ? 0 : -1}
                   className={`cv-doc-tab ${selectedDoc === 'fr' ? 'active' : ''}`}
                   onClick={() => setSelectedDoc('fr')}
+                  onKeyDown={(e) => handleTabKeyDown(e, 'fr')}
                 >
                   <FileText size={16} aria-hidden="true" />
                   <span>{t.cv.frenchTab}</span>
                 </button>
                 <button
+                  ref={(el) => { tabRefs.current.en = el; }}
+                  id="cv-tab-en"
                   type="button"
                   role="tab"
                   aria-selected={selectedDoc === 'en'}
+                  aria-controls="cv-tabpanel"
+                  tabIndex={selectedDoc === 'en' ? 0 : -1}
                   className={`cv-doc-tab ${selectedDoc === 'en' ? 'active' : ''}`}
                   onClick={() => setSelectedDoc('en')}
+                  onKeyDown={(e) => handleTabKeyDown(e, 'en')}
                 >
                   <FileText size={16} aria-hidden="true" />
                   <span>{t.cv.englishTab}</span>
@@ -95,7 +132,12 @@ const CvSection = () => {
               </div>
             </div>
 
-            <div className="cv-iframe-wrapper">
+            <div
+              id="cv-tabpanel"
+              role="tabpanel"
+              aria-labelledby={selectedDoc === 'fr' ? 'cv-tab-fr' : 'cv-tab-en'}
+              className="cv-iframe-wrapper"
+            >
               <object
                 data={`${activeFile}#view=FitH`}
                 type="application/pdf"
