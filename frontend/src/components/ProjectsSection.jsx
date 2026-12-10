@@ -1,9 +1,9 @@
 import './ProjectsSection.css';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
-import { projectsData, skillsData } from '../mock';
+import { projectsData, skillsData, otherGithubProjects, profileData } from '../mock';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { ExternalLink, Code, Play, Lock, ArrowUpLeft } from 'lucide-react';
+import { ExternalLink, Code, Play, Lock, ArrowUpLeft, Github } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const ProjectDetailsDialog = lazy(() => import('./ProjectDetailsDialog'));
@@ -216,6 +216,64 @@ const ProjectsSection = () => {
               />
             );
           })}
+        </div>
+
+        <div className="other-github-block">
+          <div className="other-github-header">
+            <div>
+              <h3 className="other-github-title">{t.projects.otherGithubTitle}</h3>
+              <p className="other-github-subtitle">{t.projects.otherGithubSubtitle}</p>
+            </div>
+            <a
+              href={`${profileData.github}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="other-github-all-link"
+            >
+              <Github size={17} aria-hidden="true" />
+              <span>{t.projects.viewAllGithub}</span>
+            </a>
+          </div>
+
+          <div className="other-github-grid">
+            {otherGithubProjects.map((repo) => (
+              <div key={repo.id} className="other-github-card">
+                <h4 className="other-github-name">
+                  {language === 'fr' ? repo.nameFr : repo.nameEn}
+                </h4>
+                <p className="other-github-desc">
+                  {language === 'fr' ? repo.descFr : repo.descEn}
+                </p>
+                <div className="other-github-tech">
+                  {repo.tech.map((item) => (
+                    <span key={item} className="tech-badge">{item}</span>
+                  ))}
+                </div>
+                <div className="other-github-links">
+                  <a
+                    href={repo.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="other-github-action"
+                  >
+                    <Code size={15} aria-hidden="true" />
+                    <span>{t.projects.source}</span>
+                  </a>
+                  {repo.demo && (
+                    <a
+                      href={repo.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="other-github-action demo"
+                    >
+                      <Play size={14} aria-hidden="true" />
+                      <span>{t.projects.liveDemo}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

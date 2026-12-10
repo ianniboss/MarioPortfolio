@@ -238,3 +238,136 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Other Public GitHub Repositories */
+.other-github-block {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  text-align: left;
+}
+
+.other-github-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.other-github-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.35rem;
+}
+
+.other-github-subtitle {
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 65ch;
+}
+
+.other-github-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mario-yellow);
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.other-github-all-link:hover {
+  background: var(--mario-yellow);
+  color: #0b0f19;
+}
+
+.other-github-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+
+.other-github-card {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.other-github-card:hover {
+  border-color: rgba(250, 204, 21, 0.5);
+  transform: translateY(-2px);
+}
+
+.other-github-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.other-github-desc {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.other-github-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.other-github-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.other-github-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  padding: 0.38rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.other-github-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--mario-yellow);
+  color: #ffffff;
+}
+
+.other-github-action.demo {
+  color: var(--mario-yellow);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+
+.other-github-action.demo:hover {
+  background: var(--mario-yellow);
+  color: #0b0f19;
+}

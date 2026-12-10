@@ -9,11 +9,11 @@ export const translations = {
     },
 
     hero: {
-      badge: "Recherche stage de fin d'études (12–16 semaines) — À partir du 1er mars 2027",
+      badge: "Recherche stage de fin d'études (12 à 16 semaines) dès le 1er mars 2027",
       name: 'Ian Bin Syahrul Azlan',
-      title: "Développeur d'applications — Conception, développement et validation",
+      title: "Développeur d'applications | Conception, développement et validation",
       tagline:
-        "Étudiant en 3ᵉ année d'informatique à l'IUT Paul Sabatier (Toulouse), après un stage de 12 semaines au CNRS (CBI – ISFinder). Je conçois, modernise et sécurise des applications web et logicielles fiables.",
+        "Étudiant en 3ᵉ année d'informatique à l'IUT Paul Sabatier (Toulouse), après un stage de 12 semaines au CNRS (CBI - ISFinder). Je conçois, modernise et sécurise des applications web et logicielles fiables.",
       projectsBtn: 'Découvrir mes projets',
       cvBtn: 'Consulter mon CV',
       contactBtn: 'Me contacter',
@@ -80,6 +80,10 @@ export const translations = {
       noDemo: 'Hors ligne',
       competenciesLabel: 'Compétences mobilisées',
       filterAll: 'Tous les projets',
+      otherGithubTitle: 'Autres dépôts publics sur GitHub',
+      otherGithubSubtitle:
+        'Sélection complémentaire de réalisations open source disponibles directement sur mon profil GitHub.',
+      viewAllGithub: 'Voir tous mes dépôts sur GitHub',
       labels: {
         clientContext: 'Contexte / Client',
         need: 'Besoin',
@@ -90,12 +94,12 @@ export const translations = {
       },
       itemsById: {
         1: {
-          title: 'Stage Développeur Web — CNRS - CBI (ISFinder)',
+          title: 'Stage Développeur Web | CNRS - CBI (ISFinder)',
           category: 'Stage professionnel',
           summary:
             "Migration d'ISfinder/ISadmin vers PHP 8.5 en production, isolation d'un risque critique d'architecture, refonte CAPTCHA/BLAST et création de 4 outils d'administration.",
           clientContext:
-            "Stage de 12 semaines (avril – juin 2026) au Centre de Biologie Intégrative (CNRS – CBI, Toulouse) sur la plateforme scientifique de référence ISFinder et son interface d'administration ISadmin, utilisées en production par des chercheurs internationaux.",
+            "Stage de 12 semaines (avril - juin 2026) au Centre de Biologie Intégrative (CNRS - CBI, Toulouse) sur la plateforme scientifique de référence ISFinder et son interface d'administration ISadmin, utilisées en production par des chercheurs internationaux.",
           need:
             "Moderniser une plateforme PHP historique vers PHP 8.5 sans interrompre le service, corriger les failles architecturales et outiller les administrateurs pour la gestion quotidienne des données scientifiques.",
           solution:
@@ -104,7 +108,7 @@ export const translations = {
             "Plateforme de recherche sécurisée et compatible PHP 8.5 en production, suppression d'un vecteur de risque critique sur la base interne et gain de temps significatif pour l'équipe d'administration grâce aux 4 nouveaux outils."
         },
         2: {
-          title: 'Rantau — Plateforme de ressources étudiantes',
+          title: 'Rantau - Plateforme de ressources étudiantes',
           category: 'Projet personnel (en cours)',
           summary:
             "Plateforme web de partage de ressources administratives et d'événements étudiants construite avec React, Tailwind CSS, FastAPI et Firebase.",
@@ -132,7 +136,7 @@ export const translations = {
             "Application complète et fonctionnelle livrée en équipe, validant l'intégration Java / PL/SQL et la conduite de projet agile."
         },
         4: {
-          title: 'Application de gestion des ventes — Produits agricoles',
+          title: 'Application de gestion des ventes (Produits agricoles)',
           category: 'Projet académique',
           summary:
             "Modélisation UML sous Modelio et développement en Java de la logique métier et de l'interface utilisateur pour la gestion des stocks et des ventes.",
@@ -161,10 +165,10 @@ export const translations = {
         "Votre navigateur ne permet pas l'affichage intégré du PDF. Utilisez les boutons ci-contre pour télécharger ou ouvrir le document.",
       highlightsTitle: 'En bref',
       highlights: [
-        { label: 'Formation', value: "3ᵉ année d'informatique — IUT Paul Sabatier (Toulouse)" },
-        { label: 'Expérience récente', value: 'Stage Développeur Web de 12 semaines au CNRS – CBI (ISFinder)' },
+        { label: 'Formation', value: "3ᵉ année d'informatique, IUT Paul Sabatier (Toulouse)" },
+        { label: 'Expérience récente', value: 'Stage Développeur Web de 12 semaines au CNRS - CBI (ISFinder)' },
         { label: 'Disponibilité', value: "Stage de fin d'études (12 à 16 semaines) à partir du 1er mars 2027" },
-        { label: 'Langues', value: 'Malais (natif), Anglais (C2 – bilingue), Français (B2)' },
+        { label: 'Langues', value: 'Malais (natif), Anglais (C2, bilingue), Français (B2)' },
         { label: 'Coordonnées', value: 'Toulouse, France · +33 7 44 43 99 59' }
       ]
     },
@@ -203,7 +207,7 @@ export const translations = {
     footer: {
       craftedBy: 'Conçu et développé par',
       by: 'Ian Bin Syahrul Azlan',
-      copyright: '© 2026 Ian Bin Syahrul Azlan — Tous droits réservés',
+      copyright: '© 2026 Ian Bin Syahrul Azlan. Tous droits réservés.',
       githubLabel: 'Profil GitHub',
       legalLabel: 'Mentions légales'
     },
@@ -214,7 +218,7 @@ export const translations = {
       sections: [
         {
           heading: '1. Éditeur du site',
-          body: "Ce site portfolio est édité à titre personnel par Ian Bin Syahrul Azlan, étudiant en informatique résidant à Toulouse, France. Contact : ianhafiz9999@gmail.com — +33 7 44 43 99 59."
+          body: "Ce site portfolio est édité à titre personnel par Ian Bin Syahrul Azlan, étudiant en informatique résidant à Toulouse, France. Contact : ianhafiz9999@gmail.com | +33 7 44 43 99 59."
         },
         {
           heading: '2. Hébergement',
@@ -251,11 +255,11 @@ export const translations = {
     },
 
     hero: {
-      badge: 'Seeking Final-Year Internship (12–16 weeks) — Starting March 1, 2027',
+      badge: 'Seeking Final-Year Internship (12 to 16 weeks) starting March 1, 2027',
       name: 'Ian Bin Syahrul Azlan',
-      title: 'Application Developer — Design, Development & Validation',
+      title: 'Application Developer | Design, Development & Validation',
       tagline:
-        '3rd-year Computer Science student at IUT Paul Sabatier (Toulouse), following a 12-week web development internship at CNRS (CBI – ISFinder). I build, modernize, and secure reliable web and software applications.',
+        '3rd-year Computer Science student at IUT Paul Sabatier (Toulouse), following a 12-week web development internship at CNRS (CBI - ISFinder). I build, modernize, and secure reliable web and software applications.',
       projectsBtn: 'Explore Projects',
       cvBtn: 'View My CV',
       contactBtn: 'Contact Me',
@@ -289,7 +293,7 @@ export const translations = {
           shortLabel: 'Optimization & Security',
           name: 'Auditing, Performance Analysis, and Software Security',
           progression:
-            'Progressed from relational database design and PL/SQL implementation in Years 1–2 to auditing a live production research platform in Year 3: isolating a critical architectural risk (external writes to the internal database), rebuilding the CAPTCHA, modernizing the BLAST search module, and optimizing API data flows.',
+            'Progressed from relational database design and PL/SQL implementation in Years 1 and 2 to auditing a live production research platform in Year 3: isolating a critical architectural risk (external writes to the internal database), rebuilding the CAPTCHA, modernizing the BLAST search module, and optimizing API data flows.',
           knowHow: [
             'Auditing existing applications, identifying and isolating critical architectural and security risks.',
             'Designing and optimizing relational and NoSQL databases (PL/SQL, SQLite, MariaDB, Firestore).',
@@ -322,6 +326,10 @@ export const translations = {
       noDemo: 'Offline',
       competenciesLabel: 'Skills mobilized',
       filterAll: 'All projects',
+      otherGithubTitle: 'Other Public GitHub Repositories',
+      otherGithubSubtitle:
+        'Additional open-source projects and technical exercises available directly on my GitHub profile.',
+      viewAllGithub: 'View all repositories on GitHub',
       labels: {
         clientContext: 'Context / Client',
         need: 'Need',
@@ -332,12 +340,12 @@ export const translations = {
       },
       itemsById: {
         1: {
-          title: 'Web Developer Intern — CNRS - CBI (ISFinder)',
+          title: 'Web Developer Intern | CNRS - CBI (ISFinder)',
           category: 'Professional Internship',
           summary:
             'Migrated ISfinder/ISadmin from legacy PHP to PHP 8.5 in production, isolated a critical architectural risk, rebuilt CAPTCHA/BLAST, and created 4 admin tools.',
           clientContext:
-            '12-week internship (April – June 2026) at CNRS – CBI (Toulouse) on the ISFinder scientific research platform and its ISadmin back-office used in production by researchers worldwide.',
+            '12-week internship (April - June 2026) at CNRS - CBI (Toulouse) on the ISFinder scientific research platform and its ISadmin back-office used in production by researchers worldwide.',
           need:
             'Upgrade a legacy PHP codebase to PHP 8.5 without service disruption, resolve architectural vulnerabilities, and equip administrators with reliable data-management utilities.',
           solution:
@@ -346,7 +354,7 @@ export const translations = {
             'Secured, PHP 8.5-ready research platform in production, eliminated a critical internal-database risk, and streamlined daily administration with 4 new dedicated tools.'
         },
         2: {
-          title: 'Rantau — Student Resource Platform',
+          title: 'Rantau - Student Resource Platform',
           category: 'Personal Project (In Progress)',
           summary:
             'Web platform for sharing administrative guides and student events built with React, Tailwind CSS, FastAPI, and Firebase.',
@@ -374,7 +382,7 @@ export const translations = {
             'Complete working desktop application delivered on schedule, demonstrating Java/PL/SQL integration and Agile collaboration.'
         },
         4: {
-          title: 'Sales Management Application — Agricultural Products',
+          title: 'Sales Management Application (Agricultural Products)',
           category: 'Academic Project',
           summary:
             'UML architecture modeling in Modelio and Java implementation of business logic and user interface for inventory and sales management.',
@@ -403,10 +411,10 @@ export const translations = {
         'Your browser cannot display embedded PDFs. Use the buttons beside to download or open the file.',
       highlightsTitle: 'At a Glance',
       highlights: [
-        { label: 'Education', value: '3rd-year Computer Science — IUT Paul Sabatier (Toulouse)' },
-        { label: 'Recent Experience', value: '12-week Web Developer Internship at CNRS – CBI (ISFinder)' },
-        { label: 'Availability', value: 'Final-year internship (12–16 weeks) starting March 1, 2027' },
-        { label: 'Languages', value: 'Malay (Native), English (C2 – Bilingual), French (B2)' },
+        { label: 'Education', value: '3rd-year Computer Science, IUT Paul Sabatier (Toulouse)' },
+        { label: 'Recent Experience', value: '12-week Web Developer Internship at CNRS - CBI (ISFinder)' },
+        { label: 'Availability', value: 'Final-year internship (12 to 16 weeks) starting March 1, 2027' },
+        { label: 'Languages', value: 'Malay (Native), English (C2, Bilingual), French (B2)' },
         { label: 'Contact', value: 'Toulouse, France · +33 7 44 43 99 59' }
       ]
     },
@@ -445,7 +453,7 @@ export const translations = {
     footer: {
       craftedBy: 'Designed & developed by',
       by: 'Ian Bin Syahrul Azlan',
-      copyright: '© 2026 Ian Bin Syahrul Azlan — All Rights Reserved',
+      copyright: '© 2026 Ian Bin Syahrul Azlan. All Rights Reserved.',
       githubLabel: 'GitHub Profile',
       legalLabel: 'Legal Notice'
     },
@@ -456,7 +464,7 @@ export const translations = {
       sections: [
         {
           heading: '1. Publisher',
-          body: 'This portfolio website is published by Ian Bin Syahrul Azlan, Computer Science student based in Toulouse, France. Contact: ianhafiz9999@gmail.com — +33 7 44 43 99 59.'
+          body: 'This portfolio website is published by Ian Bin Syahrul Azlan, Computer Science student based in Toulouse, France. Contact: ianhafiz9999@gmail.com | +33 7 44 43 99 59.'
         },
         {
           heading: '2. Hosting',
