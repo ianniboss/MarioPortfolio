@@ -1,12 +1,15 @@
 import './CvSection.css';
 import React, { useState } from 'react';
-import { Download, ExternalLink, FileText } from 'lucide-react';
+import { Download, ExternalLink, FileText, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const CV_FILES = {
   fr: '/cv-resume/Ian_Bin_Syahrul_Azlan_CV_Stage.pdf',
   en: '/cv-resume/Ian_Bin_Syahrul_Azlan_Resume_Stage.pdf'
 };
+
+const CV_VIDEO_EMBED_URL = 'https://www.youtube-nocookie.com/embed/SEN-tH9Ldgs?rel=0';
+const CV_VIDEO_WATCH_URL = 'https://youtu.be/SEN-tH9Ldgs';
 
 const CvSection = () => {
   const { t, language } = useLanguage();
@@ -114,6 +117,44 @@ const CvSection = () => {
             </div>
           </div>
         </div>
+
+        <article className="cv-video-card" aria-labelledby="cv-video-heading">
+          <div className="cv-video-header">
+            <div className="cv-video-heading-group">
+              <div className="cv-video-icon" aria-hidden="true">
+                <PlayCircle size={22} />
+              </div>
+              <div>
+                <h3 id="cv-video-heading" className="cv-video-title">
+                  {t.cv.videoTitle}
+                </h3>
+                <p className="cv-video-subtitle">{t.cv.videoSubtitle}</p>
+              </div>
+            </div>
+
+            <a
+              href={CV_VIDEO_WATCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cv-btn cv-btn-ghost cv-video-external-link"
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              <span>{t.cv.watchOnYoutube}</span>
+            </a>
+          </div>
+
+          <div className="cv-video-frame-wrapper">
+            <iframe
+              src={CV_VIDEO_EMBED_URL}
+              title={t.cv.videoTitle}
+              className="cv-video-iframe"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </article>
       </div>
     </section>
   );

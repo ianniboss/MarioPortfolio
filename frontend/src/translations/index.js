@@ -163,6 +163,10 @@ export const translations = {
       openNewTab: 'Ouvrir dans un nouvel onglet',
       fallbackText:
         "Votre navigateur ne permet pas l'affichage intégré du PDF. Utilisez les boutons ci-contre pour télécharger ou ouvrir le document.",
+      videoTitle: 'Présentation vidéo (CV vidéo)',
+      videoSubtitle:
+        'Découvrez mon parcours, mes projets et ma recherche de stage en format vidéo.',
+      watchOnYoutube: 'Ouvrir sur YouTube',
       highlightsTitle: 'En bref',
       highlights: [
         { label: 'Formation', value: "3ᵉ année d'informatique, IUT Paul Sabatier (Toulouse)" },
@@ -409,6 +413,10 @@ export const translations = {
       openNewTab: 'Open in new tab',
       fallbackText:
         'Your browser cannot display embedded PDFs. Use the buttons beside to download or open the file.',
+      videoTitle: 'Video Presentation (Video CV)',
+      videoSubtitle:
+        'A short video introduction covering my background, projects, and internship goals.',
+      watchOnYoutube: 'Watch on YouTube',
       highlightsTitle: 'At a Glance',
       highlights: [
         { label: 'Education', value: '3rd-year Computer Science, IUT Paul Sabatier (Toulouse)' },
