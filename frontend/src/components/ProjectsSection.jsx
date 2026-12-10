@@ -1,41 +1,39 @@
 import './ProjectsSection.css';
-import React, { lazy, Suspense, useState } from 'react';
-import { projectsData } from '../mock';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
+import { projectsData, skillsData } from '../mock';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { ExternalLink, Code, Play, Lock } from 'lucide-react';
+import { ExternalLink, Code, Play, Lock, ArrowUpLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { use3dTilt } from '../hooks/use3dTilt';
 
 const ProjectDetailsDialog = lazy(() => import('./ProjectDetailsDialog'));
 
-const ProjectCard = ({ project, index, translatedProject, t, language, setSelectedIndex, openDemo, openSource }) => {
-  const tiltRef = use3dTilt();
+const highlightElement = (selector) => {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('target-highlight');
+  // Force reflow so animation replays on repeated clicks
+  void el.offsetWidth;
+  el.classList.add('target-highlight');
+  setTimeout(() => el.classList.remove('target-highlight'), 1800);
+};
+
+const ProjectCard = ({ project, translatedProject, t, onOpenDetails, onNavigateSkill, openUrl }) => {
   const demoUrl = project.demo || project.link;
   const sourceUrl = project.source || project.link;
 
   return (
-    <Card
-      ref={tiltRef}
-      className="project-card"
-      onClick={() => setSelectedIndex(index)}
-      data-float
-      data-float-speed="1.2"
-    >
+    <Card id={`project-${project.id}`} className="project-card">
       <div className="project-image-container">
         <img
           src={project.image}
-          alt={translatedProject.title}
+          alt={`Illustration du projet ${translatedProject.title}`}
           className="project-image"
           loading="lazy"
           decoding="async"
         />
-        <div className="project-overlay">
-          <Button className="view-project-btn" onClick={(e) => { e.stopPropagation(); setSelectedIndex(index); }}>
-            <ExternalLink size={20} />
-            {t.projects.viewDetails}
-          </Button>
-        </div>
+        <span className="project-year-badge">{project.year}</span>
       </div>
 
       <div className="project-content">
@@ -43,56 +41,81 @@ const ProjectCard = ({ project, index, translatedProject, t, language, setSelect
           <h3 className="project-title">{translatedProject.title}</h3>
           <span className="project-category">{translatedProject.category}</span>
         </div>
-        
-        <p className="project-description">{translatedProject.description}</p>
 
-        <div className="project-tech">
-          {project.technologies.slice(0, 4).map((tech, techIndex) => (
-            <span key={techIndex} className="tech-badge">{tech}</span>
+        <p className="project-description">{translatedProject.summary}</p>
+
+        <div className="project-tech" aria-label={t.projects.labels.techStack}>
+          {project.technologies.map((tech) => (
+            <span key={tech} className="tech-badge">
+              {tech}
+            </span>
           ))}
-          {project.technologies.length > 4 && (
-            <span className="tech-badge-more">+{project.technologies.length - 4}</span>
-          )}
         </div>
 
-        <div className="project-competencies mt-2 flex flex-wrap gap-1.5">
-          {project.competencies?.map((compId) => {
-            const comp = t.skills.items[compId - 1];
-            return comp ? (
-              <a 
-                key={compId} 
-                href={`#skill-${compId}`} 
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  document.querySelector(`#skill-${compId}`)?.scrollIntoView({ behavior: 'smooth' }); 
-                }} 
-                className="text-xs font-bold tracking-wider bg-red-500/10 border border-red-500/20 text-red-400 px-2 py-0.5 rounded-full hover:bg-red-500/20 transition-colors"
-              >
-                {comp.name}
-              </a>
-            ) : null;
-          })}
+        <div className="project-competencies">
+          <span className="project-competencies-label">
+            {t.projects.competenciesLabel} :
+          </span>
+          <div className="project-competencies-list">
+            {project.competencies?.map((compId) => {
+              const comp = t.skills.items.find((s) => s.id === compId);
+              if (!comp) return null;
+              return (
+                <a
+                  key={compId}
+                  href={`#skill-${compId}`}
+                  onClick={(e) => onNavigateSkill(e, compId)}
+                  className="competency-link-tag"
+                >
+                  <ArrowUpLeft size={13} aria-hidden="true" />
+                  <span>{comp.shortLabel}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div className="project-actions">
           <Button
-            className="project-btn demo-btn"
-            onClick={(e) => openDemo(e, demoUrl)}
-            disabled={!demoUrl}
+            type="button"
+            className="project-btn details-btn"
+            onClick={() => onOpenDetails(project.id)}
           >
-            {demoUrl ? <Play size={16} /> : <Lock size={16} />}
-            <span>{demoUrl ? t.projects.liveDemo : t.projects.noDemo}</span>
+            <ExternalLink size={16} aria-hidden="true" />
+            <span>{t.projects.viewDetails}</span>
           </Button>
-          
-          <Button
-            className="project-btn source-btn"
-            variant="outline"
-            onClick={(e) => openSource(e, sourceUrl)}
-            disabled={!sourceUrl}
-          >
-            {sourceUrl ? <Code size={16} /> : <Lock size={16} />}
-            <span>{sourceUrl ? t.projects.source : t.projects.sourceUnavailable}</span>
-          </Button>
+
+          {demoUrl ? (
+            <Button
+              type="button"
+              className="project-btn source-btn"
+              variant="outline"
+              onClick={(e) => openUrl(e, demoUrl)}
+            >
+              <Play size={15} aria-hidden="true" />
+              <span>{t.projects.liveDemo}</span>
+            </Button>
+          ) : sourceUrl ? (
+            <Button
+              type="button"
+              className="project-btn source-btn"
+              variant="outline"
+              onClick={(e) => openUrl(e, sourceUrl)}
+            >
+              <Code size={15} aria-hidden="true" />
+              <span>{t.projects.source}</span>
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              className="project-btn source-btn"
+              variant="outline"
+              disabled
+            >
+              <Lock size={15} aria-hidden="true" />
+              <span>{t.projects.sourceUnavailable}</span>
+            </Button>
+          )}
         </div>
       </div>
     </Card>
@@ -101,66 +124,95 @@ const ProjectCard = ({ project, index, translatedProject, t, language, setSelect
 
 const ProjectsSection = () => {
   const { t, language } = useLanguage();
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [activeFilter, setActiveFilter] = useState(null);
 
-  React.useEffect(() => {
-    const handleOpenProject = (e) => {
-      const projId = e.detail;
-      const idx = projectsData.findIndex(p => p.id === projId);
-      if (idx !== -1) {
-        setSelectedIndex(idx);
-      }
+  useEffect(() => {
+    const handleNavigateToProject = (e) => {
+      const { projectId, openModal } = e.detail || {};
+      if (!projectId) return;
+      setActiveFilter(null);
+      setTimeout(() => {
+        highlightElement(`#project-${projectId}`);
+        if (openModal) {
+          setTimeout(() => setSelectedProjectId(projectId), 350);
+        }
+      }, 60);
     };
-    window.addEventListener('openProjectDialog', handleOpenProject);
-    return () => window.removeEventListener('openProjectDialog', handleOpenProject);
+
+    window.addEventListener('navigateToProject', handleNavigateToProject);
+    return () => window.removeEventListener('navigateToProject', handleNavigateToProject);
   }, []);
 
-  const openDemo = (e, url) => {
+  const handleNavigateSkill = (e, compId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    highlightElement(`#skill-${compId}`);
+  };
+
+  const openUrl = (e, url) => {
     e.stopPropagation();
     if (!url) return;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const openSource = (e, url) => {
-    e.stopPropagation();
-    if (!url) return;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
+  const filteredProjects = activeFilter
+    ? projectsData.filter((p) => p.competencies?.includes(activeFilter))
+    : projectsData;
 
-  const closeDialog = () => {
-    setSelectedIndex(null);
-    setActiveTab('overview');
-  };
-
-  const selectedProject =
-    selectedIndex !== null ? projectsData[selectedIndex] : null;
-  const selectedTranslated =
-    selectedIndex !== null ? t.projects.items[selectedIndex] : null;
+  const selectedProject = selectedProjectId
+    ? projectsData.find((p) => p.id === selectedProjectId)
+    : null;
+  const selectedTranslated = selectedProject
+    ? t.projects.itemsById[selectedProject.id]
+    : null;
 
   return (
     <section id="projects" className="projects-section">
-      <div className="section-container" data-float-children>
+      <div className="section-container">
         <div className="section-header">
           <h2 className="section-title">{t.projects.title}</h2>
           <div className="title-underline"></div>
           <p className="section-subtitle">{t.projects.subtitle}</p>
         </div>
 
+        <div className="projects-filter-bar" role="group" aria-label="Filtrer les projets par compétence">
+          <button
+            type="button"
+            className={`filter-pill ${activeFilter === null ? 'active' : ''}`}
+            onClick={() => setActiveFilter(null)}
+          >
+            {t.projects.filterAll} ({projectsData.length})
+          </button>
+          {skillsData.map((skill) => {
+            const label = t.skills.items.find((s) => s.id === skill.id)?.shortLabel;
+            const count = projectsData.filter((p) => p.competencies?.includes(skill.id)).length;
+            return (
+              <button
+                key={skill.id}
+                type="button"
+                className={`filter-pill ${activeFilter === skill.id ? 'active' : ''}`}
+                onClick={() => setActiveFilter(skill.id)}
+              >
+                {label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
         <div className="projects-grid">
-          {projectsData.map((project, index) => {
-            const translatedProject = t.projects.items[index];
+          {filteredProjects.map((project) => {
+            const translatedProject = t.projects.itemsById[project.id];
+            if (!translatedProject) return null;
             return (
               <ProjectCard
                 key={project.id}
                 project={project}
-                index={index}
                 translatedProject={translatedProject}
                 t={t}
-                language={language}
-                setSelectedIndex={setSelectedIndex}
-                openDemo={openDemo}
-                openSource={openSource}
+                onOpenDetails={setSelectedProjectId}
+                onNavigateSkill={handleNavigateSkill}
+                openUrl={openUrl}
               />
             );
           })}
@@ -170,14 +222,15 @@ const ProjectsSection = () => {
       {selectedProject && selectedTranslated && (
         <Suspense fallback={null}>
           <ProjectDetailsDialog
-            activeTab={activeTab}
-            closeDialog={closeDialog}
+            closeDialog={() => setSelectedProjectId(null)}
             language={language}
-            openDemo={openDemo}
-            openSource={openSource}
+            openUrl={openUrl}
+            onNavigateSkill={(compId) => {
+              setSelectedProjectId(null);
+              setTimeout(() => highlightElement(`#skill-${compId}`), 150);
+            }}
             selectedProject={selectedProject}
             selectedTranslated={selectedTranslated}
-            setActiveTab={setActiveTab}
             t={t}
           />
         </Suspense>
@@ -187,4 +240,3 @@ const ProjectsSection = () => {
 };
 
 export default ProjectsSection;
-
