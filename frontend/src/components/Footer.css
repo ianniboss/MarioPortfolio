@@ -75,4 +75,8 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .footer-link {
+    min-height: 44px;
+  }
 }

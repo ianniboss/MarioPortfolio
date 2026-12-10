@@ -2,7 +2,8 @@
 :root {
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
-  --mario-red: #ef4444;
+  --mario-red: #dc2626;
+  --mario-red-hover: #b91c1c;
   --mario-blue: #38bdf8;
   --mario-yellow: #facc15;
   --smash-green: #22c55e;
@@ -19,6 +20,15 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -27,7 +37,6 @@ body {
   color: var(--pixel-white);
   text-align: left;
   line-height: 1.6;
-  overflow-x: clip;
   position: relative;
 }
 
@@ -38,7 +47,8 @@ h1, h2, h3, h4, h5, h6 {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+[tabindex="-1"]:focus-visible {
   outline: 2px solid var(--mario-yellow);
   outline-offset: 2px;
 }
@@ -139,403 +149,31 @@ body::before {
   color: var(--pixel-white);
 }
 
+.analytics-consent-button.primary:hover {
+  background: var(--mario-red-hover);
+}
+
 .analytics-consent-button.secondary {
   background: var(--pixel-white);
   color: var(--pixel-black);
 }
 
-/* Start Screen */
-.start-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: linear-gradient(135deg, var(--mario-blue) 0%, var(--smash-purple) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  animation: fadeIn 0.5s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.start-content {
-  text-align: center;
-}
-
-.game-title {
-  font-family: var(--font-heading);
-  font-size: 3rem;
-  color: var(--mario-yellow);
-  text-shadow: 4px 4px 0 var(--pixel-black),
-    -2px -2px 0 var(--pixel-black);
-  margin-bottom: 3rem;
-  animation: pulse 2s infinite;
-  will-change: transform;
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-.start-button {
-  font-weight: 700;
-  font-size: 1.2rem;
-  padding: 1.5rem 3rem;
-  background: var(--mario-red);
-  color: var(--pixel-white);
-  border: 4px solid var(--pixel-black);
-  border-radius: 8px;
-  cursor: pointer;
-  box-shadow: 0 8px 0 var(--pixel-black);
-  transition: transform 0.1s, box-shadow 0.1s;
-}
-
-.start-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 0 var(--pixel-black);
-}
-
-.start-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 4px 0 var(--pixel-black);
-}
-
-.start-hint {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  opacity: 0.8;
-  animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-
-  0%,
-  50%,
-  100% {
-    opacity: 0.8;
-  }
-
-  25%,
-  75% {
-    opacity: 0.3;
-  }
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .game-title {
-    font-size: 2rem;
-  }
-
-  .hero-name {
-    font-size: 2rem;
-  }
-
-  .section-title {
-    font-size: 1.5rem;
-  }
-
-  .contact-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .game-title {
-    font-size: 1.5rem;
-  }
-
-  .start-button {
-    font-size: 1rem;
-    padding: 1rem 2rem;
-  }
-
-  .hero-text-box {
-    padding: 2rem;
-  }
-
-  .hero-name {
-    font-size: 1.5rem;
-  }
-
-  .hero-title {
-    font-size: 1.2rem;
-  }
-
-  .section-title {
-    font-size: 1.3rem;
-  }
-
-  .education-level {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .level-badge {
-    flex-direction: row;
-    width: 100%;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .education-card {
-    padding: 1.5rem;
-  }
-
-  .card-header {
+@media (max-width: 600px) {
+  .analytics-consent {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
   }
 
-  .degree-group {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .edu-degree {
-    font-size: 1.15rem;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .social-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-card-3d {
-    height: auto;
-    min-height: 500px;
-    max-width: 100%;
-  }
-
-  .about-card-front,
-  .about-card-back {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 500px;
-  }
-
-  .about-card-3d.flipped .about-card-front {
-    display: none;
-  }
-
-  .about-card-3d:not(.flipped) .about-card-back {
-    display: none;
-  }
-
-  .about-card-3d.flipped .about-card-back {
-    transform: none;
-    display: block;
-  }
-
-  .dialogue-box {
-    height: auto;
-    min-height: 200px;
-    max-width: 100%;
-  }
-
-  .about-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .contact-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .game-title {
-    font-size: 1rem;
-    word-break: break-word;
-  }
-
-  .hero-name {
-    font-size: 1rem;
-    word-break: break-word;
-  }
-
-  .hero-title {
-    font-size: 1rem;
-  }
-
-  .hero-tagline {
-    font-size: 0.9rem;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
+  .analytics-consent-actions {
     width: 100%;
   }
 
-  .hero-button.primary,
-  .hero-button.secondary {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
-  }
-
-  .hero-text-box {
-    padding: 1.5rem;
-    margin: 0 0.5rem;
-  }
-
-  section {
-    padding: 3rem 0.75rem;
-  }
-
-  .section-title {
-    font-size: 1.1rem;
-    word-break: break-word;
-  }
-
-  /* Dialog/Modal Mobile Fixes */
-  .retro-dialog {
-    max-width: 95vw !important;
-    margin: 0.5rem;
-  }
-
-  .dialog-body {
-    flex-direction: column !important;
-    gap: 1rem !important;
-  }
-
-  .dialog-left,
-  .dialog-right {
-    width: 100% !important;
+  .analytics-consent-button {
+    flex: 1;
   }
 }
 
-/* Extra small screens (320px) */
-@media (max-width: 360px) {
-  .game-title {
-    font-size: 0.85rem;
-  }
-
-  .hero-name {
-    font-size: 0.85rem;
-  }
-
-  .section-title {
-    font-size: 0.95rem;
-  }
-
-  .hero-text-box {
-    padding: 1rem;
-  }
-
-  .dialogue-text {
-    font-size: 0.78rem;
-  }
-
-  .header-logo {
-    font-size: 0.65rem;
-  }
-
-  .level-badge {
-    padding: 0.5rem;
-  }
-
-  .trophy-icon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .level-text {
-    font-size: 0.55rem;
-  }
-}
-
-/* ============================================
-   DIALOG TABS - Hybrid Modal Layout
-   ============================================ */
-
-/* Tabs in Dialog Right Panel */
-.dialog-tabs-list {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid var(--mario-yellow);
-  border-radius: 8px;
-  padding: 4px;
-  height: auto !important; /* Override fixed shadcn h-9 */
-}
-
-.dialog-tab {
-  font-weight: 600;
-  font-size: 0.9rem; /* Increased from 0.8rem for better legibility */
-  padding: 0.65rem 1.25rem; /* Increased vertical and horizontal padding */
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  color: var(--mario-yellow);
-  background: transparent;
-  height: auto !important;
-}
-
-.dialog-tab:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-}
-
-.dialog-tab[data-state="active"] {
-  background: var(--mario-red);
-  color: white;
-  box-shadow: 0 2px 8px rgba(229, 37, 33, 0.4);
-}
-
-/* Tab Content Sections */
-.dialog-tab-content {
-  animation: tabSlideIn 0.2s ease-out;
-  min-height: 200px;
-}
-
-@keyframes tabSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Project Details Dialog sections */
 .dialog-section {
   margin-bottom: 1rem;
   padding: 0.75rem;
@@ -561,492 +199,22 @@ body::before {
   line-height: 1.6;
 }
 
-/* Header with Title Row */
-.dialog-header-with-tabs {
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 1rem;
-}
-
-.dialog-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-/* Responsive Adjustments */
 @media (max-width: 768px) {
-  .dialog-tab {
-    font-size: 0.8rem; /* Adjusted for better visibility */
-    padding: 0.5rem 0.75rem; /* Adjusted padding */
-  }
-
   .dialog-section {
-    padding: 0.6rem;
-  }
-
-  .dialog-section-title {
-    font-size: 0.8rem;
-  }
-
-  .dialog-section-text {
-    font-size: 0.8rem;
+    padding: 0.65rem;
   }
 }
 
-@media (max-width: 480px) {
-  .dialog-tabs-list {
-    padding: 2px;
-  }
-
-  .dialog-tab {
-    font-size: 0.7rem; /* Adjusted for mobile readability */
-    padding: 0.45rem 0.6rem; /* Adjusted mobile padding */
-  }
-}
-
-/* Global text overflow prevention */
-* {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-/* Prevent horizontal scroll */
-html,
-body {
-  overflow-x: clip;
-  max-width: 100%;
-  scroll-padding-top: 84px;
-}
-
-/* ==========================================
-   Tactile 3D Retro Cartridge Styling System
-   ========================================== */
-
-.cartridge-card {
-  --led-color: #ff3b30;
-  --led-color-rgb: 255, 59, 48;
-  --card-border-color: var(--smash-orange);
-  
-  position: relative;
-  background: linear-gradient(135deg, #18181b 0%, #0c0c0e 100%) !important;
-  border: 4px solid var(--card-border-color) !important;
-  border-radius: 16px !important;
-  padding: 2.2rem 2rem 2rem 2rem !important;
-  cursor: pointer;
-  overflow: hidden !important;
-  /* 3D Perspective Context */
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  
-  /* High performance hardware-accelerated transitions */
-  will-change: transform, box-shadow;
-  transition: 
-    transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), 
-    box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
-    border-color 0.2s ease;
-    
-  /* Deep retro block shadow */
-  box-shadow: 
-    6px 6px 0px #111111, 
-    0px 0px 20px rgba(var(--led-color-rgb), 0.08) !important;
-}
-
-/* Card hover - applies JS tilt transforms */
-.cartridge-card:hover {
-  animation: none !important; /* Disable flat CSS animation */
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px) translateZ(10px) !important;
-  box-shadow: 
-    10px 10px 0px #111111,
-    0px 0px 30px rgba(var(--led-color-rgb), 0.25) !important;
-  border-color: var(--mario-yellow) !important;
-}
-
-/* Card active press - click feedback */
-.cartridge-card:active {
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(2px) translateZ(-2px) !important;
-  box-shadow: 
-    3px 3px 0px #111111,
-    0px 0px 10px rgba(var(--led-color-rgb), 0.1) !important;
-}
-
-/* Plastic beveled edge effect (inner reflection) */
-.cartridge-card::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  border: 2px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* The glossy screen reflection/shine */
-.cartridge-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: radial-gradient(
-    circle 180px at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0) 80%
-  );
-  pointer-events: none;
-  z-index: 11;
-  mix-blend-mode: overlay;
-  transition: background 0.1s ease;
-}
-
-/* Grooves on back/top of game cartridge */
-.cartridge-grooves {
-  position: absolute;
-  top: 14px;
-  right: 20px;
-  display: flex;
-  gap: 3px;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.cartridge-groove {
-  width: 4px;
-  height: 12px;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* LED Status Indicator */
-.cartridge-led-wrapper {
-  position: absolute;
-  top: 16px;
-  left: 20px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  pointer-events: none;
-  z-index: 12;
-}
-
-.cartridge-led {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--led-color, #ff3b30);
-  border: 1px solid #111111;
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.6), 
-    0 0 5px var(--led-color, #ff3b30);
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.cartridge-card:hover .cartridge-led {
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.8), 
-    0 0 14px 2px var(--led-color, #ff3b30);
-  animation: led-flicker 0.18s infinite alternate;
-}
-
-.cartridge-led-label {
-  font-weight: 700;
-  font-size: 0.6rem;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: color 0.3s ease;
-}
-
-.cartridge-card:hover .cartridge-led-label {
-  color: var(--led-color);
-}
-
-@keyframes led-flicker {
-  0% { opacity: 0.82; }
-  100% { opacity: 1; }
-}
-
-/* Color thematic variants */
-.cartridge-project {
-  --led-color: #ff3b30;
-  --led-color-rgb: 255, 59, 48;
-  --card-border-color: var(--smash-orange);
-}
-
-.cartridge-skill {
-  --led-color: #049cd8;
-  --led-color-rgb: 4, 156, 216;
-  --card-border-color: var(--mario-blue);
-}
-
-.cartridge-education {
-  --led-color: #7ac943;
-  --led-color-rgb: 122, 201, 67;
-  --card-border-color: var(--smash-green);
-}
-
-/* Content translation on hover for deep 3D sensation */
-.cartridge-card > * {
-  transform: translateZ(20px);
-  transition: transform 0.2s ease;
-}
-
-/* ==========================================
-   Tactile Console Spec Sheets & A/B Button Pads
-   ========================================== */
-
-/* Sliding Recruiter Spec Sheet Cover */
-.cartridge-spec-sheet {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg, #0e0e11 0%, #060608 100%);
-  border: 4px solid var(--mario-yellow) !important;
-  border-radius: 12px;
-  z-index: 15;
-  padding: 2.2rem 1.5rem 1.5rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.8rem;
-  pointer-events: none; /* Let hover move smoothly */
-  
-  /* Slide Transition setup */
-  transform: translateY(102%);
-  will-change: transform;
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
-  box-shadow: inset 0 0 20px rgba(251, 208, 0, 0.15);
-}
-
-/* Trigger slide-up on card hover */
-.cartridge-card:hover .cartridge-spec-sheet {
-  transform: translateY(0);
-}
-
-.spec-sheet-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.spec-label {
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--mario-yellow);
-  letter-spacing: 1px;
-  animation: text-pulse 2s infinite ease-in-out;
-}
-
-.spec-system {
-  font-weight: 700;
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.spec-divider {
-  width: 100%;
-  height: 2px;
-  background: repeating-linear-gradient(90deg,
-    var(--mario-yellow) 0px,
-    var(--mario-yellow) 4px,
-    transparent 4px,
-    transparent 8px
-  );
-  margin-bottom: 0.2rem;
-}
-
-.spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  text-align: left;
-}
-
-.spec-key {
-  font-weight: 700;
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.spec-val {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--pixel-white);
-  line-height: 1.3;
-}
-
-.spec-val.highlight {
-  color: #38bdf8; /* Soft blue */
-  text-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
-}
-
-.spec-val.highlight-glow {
-  color: #4ade80; /* Soft green */
-  text-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
-}
-
-@keyframes text-pulse {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
-}
-
-/* Console A/B Button Pad */
-.console-button-pad {
-  display: flex;
-  gap: 2.2rem;
-  justify-content: center;
-  align-items: center;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 2px dashed rgba(255, 255, 255, 0.08);
-}
-
-.console-btn-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Highly tactile retro circular buttons */
-.console-circle-btn {
-  width: 44px !important;
-  height: 44px !important;
-  border-radius: 50% !important;
-  border: 3px solid #111111 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 0 !important;
-  position: relative !important;
-  cursor: pointer !important;
-  
-  /* Hard 3D retro button offset shadow */
-  box-shadow: 0 4px 0 #111111, inset 0 2px 2px rgba(255, 255, 255, 0.25) !important;
-  will-change: transform, box-shadow;
-  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-}
-
-/* Circular button internal letter overlay */
-.console-btn-letter {
-  font-weight: 900;
-  font-size: 0.9rem;
-  color: #ffffff;
-  pointer-events: none;
-}
-
-/* Tactile Green Button A (Demo) */
-.console-circle-btn.btn-a {
-  background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
-}
-
-.console-circle-btn.btn-a:hover:not(:disabled) {
-  background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #111111, inset 0 2px 2px rgba(255, 255, 255, 0.35) !important;
-}
-
-/* Tactile Red Button B (Source Code) */
-.console-circle-btn.btn-b {
-  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
-}
-
-.console-circle-btn.btn-b:hover:not(:disabled) {
-  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #111111, inset 0 2px 2px rgba(255, 255, 255, 0.35) !important;
-}
-
-/* Button Active Clicks */
-.console-circle-btn:active:not(:disabled) {
-  transform: translateY(3px) !important;
-  box-shadow: 0 1px 0 #111111, inset 0 1px 1px rgba(0, 0, 0, 0.2) !important;
-}
-
-/* Disabled tactile buttons look locked/sunken */
-.console-circle-btn:disabled {
-  background: linear-gradient(135deg, #27272a 0%, #18181b 100%) !important;
-  opacity: 0.4;
-  cursor: not-allowed !important;
-  box-shadow: 0 1px 0 #111111 !important;
-  transform: translateY(3px) !important;
-}
-
-/* Label text underneath buttons */
-.console-btn-label {
-  font-weight: 700;
-  font-size: 0.55rem;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: color 0.2s ease;
-}
-
-.console-btn-slot:hover .console-btn-label {
-  color: var(--mario-yellow);
-}
-
-/* Stylized +N Technology Badge Indicator */
-.tech-badge-more {
-  background: linear-gradient(135deg, #27272a, #18181b) !important;
-  color: rgba(255, 255, 255, 0.7) !important;
-  border: 2px dashed rgba(255, 255, 255, 0.15) !important;
-  padding: 0.4rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  box-shadow: 2px 2px 0 #111111;
-  transition: all 0.2s ease;
-  text-align: center;
-}
-
-.tech-badge-more:hover {
-  border-color: var(--mario-yellow) !important;
-  color: var(--mario-yellow) !important;
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #111111;
-}
-
-/* ==========================================
-   Global Accessibility (Prefers-Reduced-Motion)
-   ========================================== */
+/* Reduced motion: preserve static highlight feedback without animation */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-delay: -1ms !important;
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    background-attachment: scroll !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-  }
-  
-  /* Disable spec sheet sliding transitions - make them load instantly */
-  .cartridge-spec-sheet {
-    transition: none !important;
-  }
-  .cartridge-card:hover .cartridge-spec-sheet {
-    transform: translateY(0) !important;
-  }
-
-  /* Disable LED status light pulsing animation */
-  .cartridge-card:hover .cartridge-led {
+  .target-highlight {
     animation: none !important;
-  }
-
-  /* Disable 3D tilt effects */
-  .cartridge-card:hover {
-    transform: translateY(-4px) !important;
-    box-shadow: 6px 6px 0px #111111 !important;
-  }
-  
-  /* Disable dialog entry slide-in transitions */
-  .dialog-tab-content {
-    animation: none !important;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.65);
+    border-color: var(--mario-yellow);
   }
 }
 
-/* ── 3D background layer ── */
+/* 3D background layer */
 .app-wrapper {
   position: relative;
 }
@@ -1056,7 +224,6 @@ body {
   z-index: 1;
 }
 
-/* Make contact section background semi-transparent to let global 3D background show through */
 .contact-section {
   background: transparent !important;
 }

@@ -15,7 +15,7 @@ const LegalNotice = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 pt-28 pb-16 px-6">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-28 pb-16 px-6">
         <div className="max-w-3xl mx-auto bg-slate-900/90 border border-slate-700/60 rounded-2xl p-8 md:p-10 text-left shadow-2xl">
           <Link
             to="/"
