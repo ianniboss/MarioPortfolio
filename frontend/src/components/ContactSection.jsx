@@ -1,23 +1,32 @@
 import './ContactSection.css';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { socialLinks, profileData } from '../mock';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import * as Icons from 'lucide-react';
-import { AlertCircle, CheckCircle2, Mail, Phone } from 'lucide-react';
-import { useToast } from '../hooks/use-toast';
-import { Toaster } from './ui/toaster';
+import { AlertCircle, CheckCircle2, Github, Globe, Linkedin, Mail, Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import BrandDiscordIcon from './icons/BrandDiscordIcon';
 import emailjs from '@emailjs/browser';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const socialIconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  mail: Mail,
+  phone: Phone
+};
+
+const FIELD_IDS = {
+  name: 'contact-name',
+  email: 'contact-email',
+  message: 'contact-message'
+};
+
 const ContactSection = () => {
   const { t } = useLanguage();
-  const { toast } = useToast();
+  const statusBannerRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -26,7 +35,15 @@ const ContactSection = () => {
   });
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState(null);
+  const [focusRequest, setFocusRequest] = useState(0);
   const [sending, setSending] = useState(false);
+
+  // Move keyboard/screen-reader focus to the status/error summary banner after submit
+  useEffect(() => {
+    if (focusRequest > 0 && statusBannerRef.current) {
+      statusBannerRef.current.focus();
+    }
+  }, [focusRequest]);
 
   // Validate all fields simultaneously without clearing user input
   const validateForm = (data) => {
@@ -56,7 +73,7 @@ const ContactSection = () => {
         return updated;
       });
     }
-    if (statusMessage?.type === 'error') {
+    if (statusMessage?.type === 'error' && !statusMessage.isValidation) {
       setStatusMessage(null);
     }
   };
@@ -73,7 +90,8 @@ const ContactSection = () => {
     const validationErrors = validateForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      setStatusMessage({ type: 'error', text: t.contact.errors.summary });
+      setStatusMessage({ type: 'error', isValidation: true, text: t.contact.errors.summary });
+      setFocusRequest((n) => n + 1);
       return;
     }
 
@@ -88,6 +106,7 @@ const ContactSection = () => {
 
       if (!serviceId || !templateId || !publicKey || serviceId === 'YOUR_SERVICE_ID') {
         setStatusMessage({ type: 'error', text: t.contact.toastConfigMissing });
+        setFocusRequest((n) => n + 1);
         setSending(false);
         return;
       }
@@ -104,24 +123,19 @@ const ContactSection = () => {
         publicKey
       );
 
-      toast({
-        title: t.contact.toastTitle,
-        description: t.contact.toastDescription
-      });
       setStatusMessage({ type: 'success', text: t.contact.toastDescription });
+      setFocusRequest((n) => n + 1);
       setFormData({ name: '', email: '', message: '', website: '' });
     } catch (err) {
       console.error('EmailJS error:', err);
-      toast({
-        title: t.contact.toastFailedTitle,
-        description: t.contact.toastFailedDescription,
-        variant: 'destructive'
-      });
       setStatusMessage({ type: 'error', text: t.contact.toastFailedDescription });
+      setFocusRequest((n) => n + 1);
     } finally {
       setSending(false);
     }
   };
+
+  const errorEntries = Object.entries(errors);
 
   return (
     <section id="contact" className="contact-section">
@@ -138,15 +152,30 @@ const ContactSection = () => {
 
             {statusMessage && (
               <div
+                ref={statusBannerRef}
                 role="alert"
+                tabIndex={-1}
                 className={`form-status-banner ${statusMessage.type}`}
               >
                 {statusMessage.type === 'error' ? (
-                  <AlertCircle size={18} aria-hidden="true" />
+                  <AlertCircle size={18} aria-hidden="true" className="shrink-0 mt-0.5" />
                 ) : (
-                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <CheckCircle2 size={18} aria-hidden="true" className="shrink-0 mt-0.5" />
                 )}
-                <span>{statusMessage.text}</span>
+                <div className="form-status-content">
+                  <span>{statusMessage.text}</span>
+                  {statusMessage.isValidation && errorEntries.length > 0 && (
+                    <ul className="form-error-list">
+                      {errorEntries.map(([field, message]) => (
+                        <li key={field}>
+                          <a href={`#${FIELD_IDS[field]}`} className="form-error-link">
+                            {message}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             )}
 
@@ -257,13 +286,7 @@ const ContactSection = () => {
             <h3 className="social-title">{t.contact.socialTitle}</h3>
             <div className="social-grid">
               {socialLinks.map((social) => {
-                const brandIcons = {
-                  discord: BrandDiscordIcon
-                };
-                const IconComponent =
-                  brandIcons[social.icon] ||
-                  Icons[social.icon.charAt(0).toUpperCase() + social.icon.slice(1)] ||
-                  Icons.Globe;
+                const IconComponent = socialIconMap[social.icon] || Globe;
                 return (
                   <a
                     key={social.name}
@@ -282,7 +305,6 @@ const ContactSection = () => {
           </div>
         </div>
       </div>
-      <Toaster />
     </section>
   );
 };
