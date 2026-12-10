@@ -1,7 +1,7 @@
 import './SkillsSection.css';
 import React from 'react';
 import { skillsData, projectsData } from '../mock';
-import { Layers, Gauge, Users, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Layers, Gauge, Users, ArrowUpRight, CheckCircle2, Compass } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const iconMap = {
@@ -15,8 +15,8 @@ const SkillsSection = () => {
 
   const navigateToProject = (e, projectId) => {
     e.preventDefault();
-    // Ensure filter is reset so target project is always visible
-    window.dispatchEvent(new CustomEvent('navigateToProject', { detail: { projectId, openModal: true } }));
+    // Reset project filter if needed, scroll cleanly, highlight and focus target card
+    window.dispatchEvent(new CustomEvent('navigateToProject', { detail: { projectId, openModal: false } }));
   };
 
   return (
@@ -42,6 +42,7 @@ const SkillsSection = () => {
               <article
                 key={skill.id}
                 id={`skill-${skill.id}`}
+                tabIndex={-1}
                 className="skill-block"
                 style={{ '--skill-accent': skill.color }}
               >
@@ -111,6 +112,42 @@ const SkillsSection = () => {
               </article>
             );
           })}
+
+          {/* TODO: Populate t.skills.beyondCurriculum.items in src/translations/index.js */}
+          <article
+            id="skills-beyond-curriculum"
+            className="skill-block beyond-curriculum-block"
+            style={{ '--skill-accent': 'var(--mario-yellow)' }}
+          >
+            <div className="skill-block-header beyond-curriculum-header">
+              <div className="skill-icon-badge" aria-hidden="true">
+                <Compass size={24} style={{ color: 'var(--mario-yellow)' }} />
+              </div>
+              <div className="skill-heading-group">
+                <h3 className="skill-block-title">{t.skills.beyondCurriculum.title}</h3>
+              </div>
+            </div>
+
+            {t.skills.beyondCurriculum.items.length > 0 ? (
+              <ul className="skill-knowhow-list">
+                {t.skills.beyondCurriculum.items.map((item, idx) => (
+                  <li key={idx} className="skill-knowhow-item">
+                    <CheckCircle2
+                      size={17}
+                      className="skill-check-icon"
+                      style={{ color: 'var(--mario-yellow)' }}
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="beyond-curriculum-todo">
+                {t.skills.beyondCurriculum.todoPlaceholder}
+              </p>
+            )}
+          </article>
         </div>
       </div>
     </section>
