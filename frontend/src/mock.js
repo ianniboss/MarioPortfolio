@@ -1,7 +1,7 @@
 export const profileData = {
   name: "Ian Bin Syahrul Azlan",
   title: "Développeur d'applications | Conception, développement et validation",
-  tagline: "Étudiant en 3ᵉ année d'informatique à l'IUT Paul Sabatier (Toulouse), après un stage de 12 semaines au CNRS. À la recherche d'un stage de fin d'études de 12 à 16 semaines à partir du 1er mars 2027.",
+  tagline: "Étudiant en 3ᵉ année d'informatique à l'IUT Paul Sabatier (Toulouse), après un stage de 12 semaines au CNRS. À la recherche d'un stage de fin d'études de 12 à 16 semaines à partir du 1ᵉʳ mars 2027.",
   avatar: "/img/profile.webp",
   email: "ianhafiz9999@gmail.com",
   phone: "+33 7 44 43 99 59",
@@ -45,7 +45,7 @@ export const projectsData = [
     source: null,
     category: "Stage professionnel",
     year: "2026",
-    duration: "12 semaines (Avril - Juin 2026)",
+    duration: "12 semaines (avril - juin 2026)",
     competencies: [1, 2, 3]
   },
   {
@@ -57,7 +57,7 @@ export const projectsData = [
     demo: null,
     source: "https://github.com/ianniboss/rantau",
     category: "Projet personnel (en cours)",
-    year: "2025 - Présent",
+    year: "2025 - présent",
     duration: "En cours",
     competencies: [1, 2]
   },
@@ -66,17 +66,20 @@ export const projectsData = [
     title: "Se Garer Sur Toulouse",
     image: "/img/parking.webp",
     screenshots: ["/img/parking.webp"],
-    technologies: ["Java", "Eclipse / WindowBuilder", "PL/SQL", "SCRUM", "Git"],
+    technologies: ["Java", "Eclipse / WindowBuilder", "SQL / SQLite", "Scrum", "Git"],
     demo: null,
     source: "https://github.com/ianniboss/se-garer-sur-toulouse",
     category: "Projet en équipe",
     year: "2025",
     duration: "Projet d'équipe",
-    competencies: [1, 2, 3]
+    competencies: [1, 2, 3],
+    hasScrumProofSlot: true,
+    // TODO: replace null with your Scrum proof image path in public/img/
+    scrumProofImage: null
   },
   {
     id: 4,
-    title: "Application de gestion des ventes (Produits agricoles)",
+    title: "Application de gestion des ventes (produits agricoles)",
     image: "/img/tomato.webp",
     screenshots: [
       "/img/tomato.webp",
@@ -113,7 +116,7 @@ export const otherGithubProjects = [
   },
   {
     id: "trilingue-translator",
-    nameFr: "Traducteur Trilingue",
+    nameFr: "Traducteur trilingue",
     nameEn: "Trilingual Translator",
     descFr: "Outil de traduction simultanée en malais, anglais et français déployé sur GitHub Pages.",
     descEn: "Simultaneous Malay, English, and French translation tool deployed on GitHub Pages.",
@@ -123,9 +126,9 @@ export const otherGithubProjects = [
   },
   {
     id: "projet-r4A10",
-    nameFr: "Application de Messagerie Instantanée",
+    nameFr: "Application de messagerie instantanée",
     nameEn: "Instant Messaging Web App",
-    descFr: "Application web de messagerie instantanée développée en JavaScript/Web moderne.",
+    descFr: "Application web de messagerie instantanée développée en JavaScript et technologies web modernes.",
     descEn: "Instant messaging web application built with modern web technologies.",
     tech: ["JavaScript", "Web", "Temps réel"],
     source: "https://github.com/ianniboss/projet-r4A10",
@@ -133,7 +136,7 @@ export const otherGithubProjects = [
   },
   {
     id: "mini-projet-c",
-    nameFr: "Outil de Chiffrement en C",
+    nameFr: "Outil de chiffrement en C",
     nameEn: "C Encryption CLI Tool",
     descFr: "Programme en ligne de commande en C (chiffrements César et Vigenère) avec Makefile.",
     descEn: "Command-line encryption utility in C (Caesar and Vigenère ciphers) with Makefile.",
@@ -143,9 +146,9 @@ export const otherGithubProjects = [
   },
   {
     id: "bmi-calculator",
-    nameFr: "Calculateur d'IMC (Mobile)",
+    nameFr: "Calculateur d'IMC (mobile)",
     nameEn: "BMI Calculator (Mobile)",
-    descFr: "Application mobile multi-plateforme de calcul d'IMC développée avec Flutter.",
+    descFr: "Application mobile multiplateforme de calcul d'IMC développée avec Flutter.",
     descEn: "Cross-platform mobile BMI calculator built with Flutter.",
     tech: ["Flutter", "Dart", "Mobile"],
     source: "https://github.com/ianniboss/bmi_calculator",

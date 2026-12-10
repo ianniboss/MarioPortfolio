@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 import { useLanguage } from '../context/LanguageContext';
 import { profileData } from '../mock';
 
-const coreStack = ['Java', 'PHP 8.5', 'Python / FastAPI', 'React', 'PL/SQL', 'Docker / Linux', 'Git / SCRUM'];
+const coreStack = ['Java', 'PHP 8.5', 'Python / FastAPI', 'React', 'SQL / SQLite', 'Docker / Linux', 'Git / Scrum'];
 
 const HeroSection = () => {
   const { t } = useLanguage();
@@ -23,7 +23,7 @@ const HeroSection = () => {
               <div className="hero-photo-frame">
                 <img
                   src="/img/profile.webp"
-                  alt={`Portrait de ${t.hero.name}`}
+                  alt={`${t.a11y.portraitAltPrefix} ${t.hero.name}`}
                   className="hero-photo"
                   width="220"
                   height="220"
